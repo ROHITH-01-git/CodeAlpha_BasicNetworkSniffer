@@ -58,21 +58,23 @@ def analyze_packet(packet):
 print("=" * 55)
 print("       CODEALPHA BASIC NETWORK SNIFFER")
 print("=" * 55)
-print("Capturing packets...")
-print("Press CTRL+C to stop.")
+print("Capturing packets for 15 seconds...")
 print("=" * 55)
 
-try:
-    sniff(filter="ip", prn=analyze_packet, store=False)
+sniff(
+    filter="ip",
+    prn=analyze_packet,
+    store=False,
+    timeout=15
+)
 
-except KeyboardInterrupt:
-    print("\n\n" + "=" * 55)
-    print("             CAPTURE SUMMARY")
-    print("=" * 55)
-    print(f"Total Packets : {packet_count}")
-    print(f"TCP Packets   : {tcp_count}")
-    print(f"UDP Packets   : {udp_count}")
-    print(f"ICMP Packets  : {icmp_count}")
-    print(f"Other Packets : {other_count}")
-    print("=" * 55)
-    print("Sniffer stopped successfully.")
+print("\n" + "=" * 55)
+print("             CAPTURE SUMMARY")
+print("=" * 55)
+print(f"Total Packets : {packet_count}")
+print(f"TCP Packets   : {tcp_count}")
+print(f"UDP Packets   : {udp_count}")
+print(f"ICMP Packets  : {icmp_count}")
+print(f"Other Packets : {other_count}")
+print("=" * 55)
+print("Sniffer finished successfully.")
